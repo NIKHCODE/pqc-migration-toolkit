@@ -1,0 +1,41 @@
+services:
+  server:
+    build: .
+    container_name: pqc-server
+    cap_add: [NET_ADMIN]
+    environment:
+      - PROFILE=${PROFILE:-baseline}
+    volumes:
+      - certs:/certs
+    command: ["/testbed/scripts/server.sh"]
+    networks: [lab]
+
+  client:
+    build: .
+    container_name: pqc-client
+    cap_add: [NET_ADMIN]
+    depends_on: [server]
+    environment:
+      - PROFILE=${PROFILE:-baseline}
+      - ITERATIONS=${ITERATIONS:-200}
+      - SERVER_HOST=server
+    volumes:
+      - certs:/certs
+      - ./results:/results
+    command: ["/testbed/scripts/client.sh"]
+    networks: [lab]
+
+  scanner:
+    build: .
+    profiles: ["tools"]
+    depends_on: [server]
+    volumes:
+      - ./scanner:/scanner
+    working_dir: /scanner
+    command: ["python3", "/scanner/probe.py", "server:4433"]
+    networks: [lab]
+
+volumes:
+  certs:
+networks:
+  lab:

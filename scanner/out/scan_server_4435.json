@@ -1,0 +1,41 @@
+{
+  "target": "server:4435",
+  "tls_versions": {
+    "TLSv1.2": false,
+    "TLSv1.3": true
+  },
+  "groups": {
+    "X25519": {
+      "kind": "classical",
+      "accepted": true
+    },
+    "secp256r1": {
+      "kind": "classical",
+      "accepted": false
+    },
+    "secp384r1": {
+      "kind": "classical",
+      "accepted": false
+    },
+    "X25519MLKEM768": {
+      "kind": "hybrid",
+      "accepted": false
+    },
+    "SecP256r1MLKEM768": {
+      "kind": "hybrid",
+      "accepted": false
+    },
+    "MLKEM768": {
+      "kind": "pure-pq",
+      "accepted": false
+    }
+  },
+  "signature": "ecdsa_secp256r1_sha256",
+  "default_client_negotiates": "classical (not reported)",
+  "classical_first_client_negotiates": "classical (not reported)",
+  "assessment": {
+    "key_exchange": "classical only: exposed to harvest-now-decrypt-later (URGENT)",
+    "signature": "classical signature (ecdsa_secp256r1_sha256): quantum-vulnerable (lower urgency)",
+    "notes": []
+  }
+}

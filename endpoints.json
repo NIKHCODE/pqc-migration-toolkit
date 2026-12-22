@@ -1,0 +1,32 @@
+{
+  "assumptions": {
+    "years_until_quantum_threat": 15,
+    "years_to_migrate": 3
+  },
+  "links": {
+    "broadband":   {"bandwidth_kbps": 50000, "rtt_ms": 20,  "loss_pct": 0.1},
+    "good4g":      {"bandwidth_kbps": 10000, "rtt_ms": 50,  "loss_pct": 0.5},
+    "congested4g": {"bandwidth_kbps": 2000,  "rtt_ms": 120, "loss_pct": 3},
+    "rural3g":     {"bandwidth_kbps": 500,   "rtt_ms": 240, "loss_pct": 5}
+  },
+  "endpoints": [
+    {
+      "target": "server:4433",
+      "name": "Testbed server (example: long-lived records)",
+      "data_lifetime_years": 15,
+      "link": "rural3g"
+    },
+    {
+      "target": "cloudflare.com:443",
+      "name": "Cloudflare (example: short-lived web traffic)",
+      "data_lifetime_years": 1,
+      "link": "broadband"
+    },
+    {
+      "target": "server:4435",
+      "name": "Legacy server (example: classical-only, long-lived data)",
+      "data_lifetime_years": 20,
+      "link": "congested4g"
+    }
+  ]
+}

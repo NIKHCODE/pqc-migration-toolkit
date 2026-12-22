@@ -1,0 +1,8 @@
+# Packet captures are large; anyone can regenerate them with the testbed
+results/*.pcap
+results_backup.zip
+
+# Python and editor clutter
+__pycache__/
+*.pyc
+.vscode/
